@@ -1,0 +1,95 @@
+# ヰ世界情緒（异世界情绪 / Isekaijoucho）
+
+## 运行状态
+- 状态：已完成（首轮全量归档）
+- 当前步骤：Step 7 收尾完成
+- 最近更新：20261130
+- **下一步动作**：在可访问 pixiv / x.com / youtube 的环境下执行「待补项」1–4；之后按 §增量更新方法 追更
+- 中断位置：无
+
+## 基本信息
+- 名称：ヰ世界情緒（日文官方表记；简中常写「异世界情绪」；罗马字 ISEKAIJOUCHO）
+- 身份：虚拟暗黑歌手（バーチャルダークシンガー），本人亦从事插画创作（2nd Album「色彩」β 盘封面为自绘）
+- 所属：KAMITSUBAKI STUDIO / PHENOMENON RECORD；2025 年起主要发行经 PONY CANYON（TV 动画 tie-up）
+- 组合：V.W.P（花譜 / 理芽 / 春猿火 / ヰ世界情緒 / 幸祜）
+- 相关创作者：
+  - orie — 角色初代设计（2019 出道期）
+  - れおえん — 2020 年秋起接任角色设计 / 衣装设计；「色彩」α 盘封面绘制
+- 官方渠道：
+  - 官网：https://isekaijoucho.kamitsubaki.jp/
+  - 厂牌页：https://kamitsubaki.jp/artist/isekaijoucho/
+  - X：@isekaijoucho（本人）/ @isekai_info（情报号）
+  - YouTube 主：https://www.youtube.com/@isekaijoucho (UCah4_WVjmr8XA7i5aigwV-Q)
+  - YouTube 副：UC3VN9h8fokwB2XURWHNcdWw
+  - TikTok：@isekaijoucho
+  - 粉丝俱乐部：官网内（画廊原图在登录墙后）
+
+## 来源清单（2026-11-30 实测）
+
+| 来源 | URL | 可达性 | 原图取法 | 结果 |
+|---|---|---|---|---|
+| 官方网站 | isekaijoucho.kamitsubaki.jp | ✅（需浏览器 UA） | `/s3/skiyaki/uploads/` 直取 | 已入库 22 张 |
+| KAMITSUBAKI | kamitsubaki.jp | ✅ | WP 无后缀原图 | 已入库 8 张（含 10000×5625 主 KV） |
+| Pony Canyon News | news.ponycanyon.co.jp | ✅ | WP 无后缀原图 | 已入库 11 张 |
+| iTunes / Apple Music | itunes.apple.com/search | ✅ | artworkUrl100→3000x3000bb.jpg | 已入库 51 张 |
+| FINDME STORE | findmestore.thinkr.jp | ⚠️ 限流严重 | products/<handle>.json | 仅入库 2 张，其余 429 |
+| kamitsubaki-wiki.net | ✅ | WP 规则 | 未入库（仅 1 张配图，与官方重复） |
+| Pixiv | pixiv.net / i.pximg.net | ❌ TLS 阻断 | 见 AGENTS §4.5 | 待补 |
+| X / Twitter | x.com / pbs.twimg.com | ❌ TLS 阻断 | 见 AGENTS §4.6 | 待补 |
+| YouTube | youtube.com / ytimg / yt3 | ❌ TLS 阻断 | 见 AGENTS §4.7 | 待补 |
+| Natalie | natalie.mu | ❌ AWS WAF 验证码 | 用户环境浏览器可开 | 待补 |
+| Bing 图搜 | bing.com/images/async | ✅ | 仅用于发现 | 实测搜「ヰ世界情緒」返回同名词垃圾结果，弃用该词路 |
+| bobopic.com | ✅ | 仅 /small/ 预览 | 不达原图标准，不作图源 |
+
+## 已归档内容（94 张，约 116 MB）
+
+| 目录 | 数量 | 内容 |
+|---|---|---|
+| official-site/ | 22 | 主 KV(1664×1598)、profile 立绘(958×2048)、MV 视觉、Anisama2027 海报(1500×2000)、12 张单曲/专辑/BD 碟图(最大 3859×2385)、4 张官网横幅(原寸 960×320) |
+| kamitsubaki/ | 8 | **主 KV 原图 10000×5625 / 18.4MB**、幻視録/色彩β/VirtualTies(3001×3001)/FARAWAY/永久に枯れぬ花/深海のフレイム 碟图、創生β 手册封面 |
+| pony-canyon/ | 11 | 2DAYS 演唱会 KV×3(1920×1080)、「まぼろしの行方」MV 静止画×6(1920×1080)、「幻視録」通常盘/限定盘包装展开图×2(2000×2000) |
+| covers/ | 51 | 2020–2026 全部配信发行封面原图（≤3000×3000），含 創生 / 色彩 / V.W.P 合作曲 / 幻視録先行单曲 |
+| findme-store/ | 2 | Anima BD、Virtual Ties 压克力立牌商品图 |
+
+亮点：`kamitsubaki/001_artist-KV.jpg`（10000×5625，全网最高清官方主视觉）。
+
+## 待补项
+
+| # | 内容 | 被什么挡住 | 线索 | 建议动作 |
+|---|---|---|---|---|
+| 1 | 官网画廊 / 壁纸原图 | 粉丝俱乐部登录墙（`small_photo_*` 为 960–1504px 缩略） | 缩略图 URL 见官网 `/group/gallery`、`/group/wallpaper` | 用户持 FC 账号在浏览器下载；或按 AGENTS §4.1 规律探测原图路径 |
+| 2 | Pixiv 投稿原图 | 沙箱屏蔽 pixiv.net | 本人有自绘投稿（色彩β 盘绘者即本人）；账号待定位 | 用户环境按 AGENTS §4.5 + `scripts/fetch_pixiv_originals.py` |
+| 3 | X 发图原图 | 沙箱屏蔽 x.com | @isekaijoucho / @isekai_info | 用户环境取 `pbs.twimg.com/media/<id>?name=orig` |
+| 4 | YouTube 频道头像/横幅/MV 封面 | 沙箱屏蔽 youtube 全系 | 频道 ID 见「官方渠道」 | 用户环境按 AGENTS §4.7 |
+| 5 | Natalie 新闻图 | AWS WAF | 已知文章：natalie.mu/music/news/566932（「描き続けた君へ」MV 报道，含 7 图） | 用户浏览器打开，图在 cdn.natalie.mu |
+| 6 | FINDME 其余商品图 | 429 限流 | handle 列表：ise-300-0206/0210/0234/0252/0258/0272/0280/0285、ktr-000-0024/0093/0127/0128/0217、ktr-100-0246/0247 | 低频率（≥10s 间隔）重试 `products/<handle>.json` |
+| 7 | 「創生」α/β、「色彩」α 实体盘封面高清 | 配信只有单版本 | 实体盘封面：α=れおえん 绘 | 官网碟图已入库部分；更大尺寸可查 FINDME 商品页（ktr-000-0024 等） |
+
+## 保留的脚本
+
+| 脚本 | 用途 | 用法 | 依赖 |
+|---|---|---|---|
+| scripts/fetch_itunes_covers.py | 艺人名 → 全部配信封面原图（3000px） | `python3 fetch_itunes_covers.py "ヰ世界情緒" ./covers` | Python3 标准库 |
+| scripts/fetch_pixiv_originals.py | illust id 列表 → pixiv 原图 | `python3 fetch_pixiv_originals.py <ids.txt> ./pixiv`（需能访问 pixiv，可附 cookie） | Python3 标准库 |
+| scripts/verify_images.py | 全量解码校验 + 尺寸清单 | `python3 verify_images.py <任务目录>` | Python3 标准库 |
+
+## 上次更新
+- 运行结束日期：20261130
+- 本次动作：全量首次归档
+- 新增：94 张 / 116MB
+- 结果：全部通过解码与尺寸校验；6 个渠道因环境屏蔽 / 限流 / 登录墙列入待补
+- 下次建议：先清待补项 1–4（用户环境），再按追更流程跑一轮官网 + iTunes
+
+## 增量更新方法
+- 判新方式：
+  1. 官网 `/contents/news` 出现新条目
+  2. iTunes search 出现 `releaseDate` 晚于本档案最后发行的条目（当前最晚：2026-11-11 2DAYS LIVE BD / 2026-07-22 深海のフレイム）
+  3. kamitsubaki.jp / news.ponycanyon.co.jp 新新闻稿
+- 抓取入口：见来源清单
+- 新图落盘：来源目录内序号续编；`sources.csv` 追加行
+- 注意事项：官网需浏览器 UA；WP 站先去后缀试原图；日文文件名先 percent-encode
+
+## 未知项
+- 本人 Pixiv 账号 ID（未定位；沙箱无法访问 pixiv 搜索）
+- 初代角色设计 orie 为ヰ世界情緒绘制的具体图组清单（待 pixiv 可达后核对）
+- 1st Album「創生」α 盘 fanbook 内页图（实体出版物，无公开端点）
