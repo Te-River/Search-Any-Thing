@@ -28,6 +28,7 @@
 
 | 来源 | URL | 可达性 | 原图取法 | 结果 |
 |---|---|---|---|---|
+| **Danbooru 镜像** | safebooru.org/index.php?page=dapi&s=post&q=index&json=1&tags=isekaijoucho | ✅ | 元数据 `file_url` = **原图直链**（与官方站同 md5 同源） | 已入库 **1247 张**（按画师分目录） |
 | 官方网站 | isekaijoucho.kamitsubaki.jp | ✅（需浏览器 UA） | `/s3/skiyaki/uploads/` 直取 | 已入库 22 张 |
 | KAMITSUBAKI | kamitsubaki.jp | ✅ | WP 无后缀原图 | 已入库 8 张（含 10000×5625 主 KV） |
 | Pony Canyon News | news.ponycanyon.co.jp | ✅ | WP 无后缀原图 | 已入库 15 张 |
@@ -44,11 +45,12 @@
 | Bing 图搜 | bing.com/images/async | ✅ | 仅用于发现 | 实测搜「ヰ世界情緒」返回同名词垃圾结果，弃用该词路 |
 | bobopic.com | ✅ | 仅 /small/ 预览 | 不达原图标准，不作图源 |
 
-## 已归档内容（126 张，约 130 MB）
+## 已归档内容（1387 张，约 4.3 GB）
 
 | 目录 | 数量 | 内容 |
 |---|---|---|
-| official-site/ | 22 | 主 KV(1664×1598)、profile 立绘(958×2048)、MV 视觉、Anisama2027 海报(1500×2000)、12 张单曲/专辑/BD 碟图(最大 3859×2385)、4 张官网横幅(原寸 960×320) |
+| **danbooru/** | **1247** | **Danbooru 镜像上的「ヰ世界情緒」投稿图原图，按画师分目录（343 个画师目录，其中 422 张归入「未署名」）；最大 6458×9006，含 10000×4337 / 8000×4000 / 7000×7000 等巨图；检索式 `isekaijoucho`（镜像上共 1321 条命中，本轮入库 1247）** |
+| official-site/ | 36 | 主 KV(1664×1598)、profile 立绘(958×2048)、MV 视觉、Anisama2027 海报(1500×2000)、12 张单曲/专辑/BD 碟图(最大 3859×2385)、官网横幅、官网碟图与 MV 缩略图（本轮新增 14 张） |
 | kamitsubaki/ | 8 | **主 KV 原图 10000×5625 / 18.4MB**、幻視録/色彩β/VirtualTies(3001×3001)/FARAWAY/永久に枯れぬ花/深海のフレイム 碟图、創生β 手册封面 |
 | pony-canyon/ | 15 | 2DAYS 演唱会 KV×3(1920×1080)、MV 静止画×6(1920×1080)、幻視録包装展开图×2(2000×2000)、**新艺人照(2200×1238)**、新闻广告视觉(2000×1125)、**幻視録通常盘/限定盘封面×2(1500×1500)** |
 | covers/ | 51 | 2020–2026 全部配信发行封面原图（≤3000×3000），含 創生 / 色彩 / V.W.P 合作曲 / 幻視録先行单曲 |
@@ -62,7 +64,7 @@
 
 | # | 内容 | 被什么挡住 | 线索 | 建议动作 |
 |---|---|---|---|---|
-| 1 | 官网画廊 / 壁纸原图 | 粉丝俱乐部登录墙（`small_photo_*` 为 960–1504px 缩略） | 缩略图 URL 见官网 `/group/gallery`、`/group/wallpaper` | 用户持 FC 账号在浏览器下载；或按 AGENTS §4.1 规律探测原图路径 |
+| 1 | 官网画廊 / 壁纸原图 | 粉丝俱乐部登录墙（`small_photo_*` 为 960–1504px 缩略） | 缩略图 URL 见官网 `/group/gallery`、`/group/wallpaper`；**本轮新发现中档 `medium_photo_1328_*`（最高 3008×1290）同样在登录墙后，按 AGENTS §5.2 不入库**，已把 7 条 medium 档 URL 记在 `scripts/official_assets.py --probe` 的输出里 | 用户持 FC 账号在浏览器下载；或按 AGENTS §4.1 规律探测原图路径 |
 | 2 | Pixiv 投稿原图 | 沙箱屏蔽 pixiv.net | 本人有自绘投稿（色彩β 盘绘者即本人）；账号待定位 | 用户环境按 AGENTS §4.5 + `scripts/fetch_pixiv_originals.py` |
 | 3 | X 发图原图 | 沙箱屏蔽 x.com | @isekaijoucho / @isekai_info | 用户环境取 `pbs.twimg.com/media/<id>?name=orig` |
 | 4 | YouTube 频道头像/横幅/MV 封面 | 沙箱屏蔽 youtube 全系 | 频道 ID 见「官方渠道」 | 用户环境按 AGENTS §4.7 |
@@ -78,12 +80,31 @@
 | scripts/fetch_itunes_covers.py | 艺人名 → 全部配信封面原图（3000px） | `python3 fetch_itunes_covers.py "ヰ世界情緒" ./covers` | Python3 标准库 |
 | scripts/fetch_pixiv_originals.py | illust id 列表 → pixiv 原图 | `python3 fetch_pixiv_originals.py <ids.txt> ./pixiv`（需能访问 pixiv，可附 cookie） | Python3 标准库 |
 | scripts/verify_images.py | 全量解码校验 + 尺寸清单 | `python3 verify_images.py <任务目录>` | Python3 标准库 |
+| **scripts/official_assets.py** | **官网素材抓取器**：遍历官网各页抓图，同名多尺寸探测取**最大可得档**；`photo/image` 的 medium 档按 §5.2 判定不入库 | `python3 official_assets.py --probe`（只看尺寸阶梯）/ `--download`（落盘到 official-site/） | Python3 标准库 + Pillow |
+
+## 文件命名说明（批量来源例外）
+
+`danbooru/` 是**批量图源**（单个 post 一个文件，上千张），§2.4 的「3 位补零序号」既无意义又不可行，故采用：
+
+```
+<6位补零post号>_<宽>x<高>.<扩展名>
+```
+
+- `post号` = Danbooru post id，原站唯一标识，补零后天然可排序、可直接回查原图
+- `宽x高` = 实际像素，不打开文件就能判断画质
+- 例：`5977529_6458x9006.jpg`
+
+其余来源目录（official-site / kamitsubaki / pony-canyon / covers / panora / usen / findme-store）**仍按 §2.4 的 `<3位补零序号>_<语义词>` 命名**，未作改动。
 
 ## 上次更新
 - 运行结束日期：20261201
-- 本次动作：增量第二轮（媒体线扩源）
-- 新增：32 张（pony-canyon +4：幻視録双版本封面 1500px / 新艺人照 2200px / 新闻广告；panora +10：Anima III 现场；usen +18：访谈配图，感知哈希去重剔除 4 张重复碟图）
-- 结果：全部通过解码与尺寸校验；累计 126 张 / 约 130MB
+- 本次动作：增量第三轮（**投稿图扩源** + 官网补档）
+- 新增：
+  - **danbooru/ +1247 张**（Danbooru 镜像 `isekaijoucho` 标签的投稿原图，按画师分 343 个目录；最大 6458×9006，含多张 10000px 级巨图）
+  - official-site/ +14 张（官网碟图 `image/file` 原图、官网 MV 缩略图 1920×1080、group 视觉图）
+  - 同轮另新建两个任务目录：`[20261201]異世界情緒/`（457 张异世界氛围原图）、`[20261201]KAMITSUBAKI STUDIO/`（60 张厂牌投稿图）
+- 结果：全部通过解码与像素一致性校验（0 失败 / 0 拒收）；本任务累计 **1387 张 / 约 4.3GB**
+- 去重：与仓库既有 126 张做 md5 比对，剔重 10 张（官网横幅 / profile / MV 视觉）；官网画廊 medium 档 7 张按 §5.2 判定不入库，转入待补项 1
 - 下次建议：先清待补项 1–4（用户环境），再按追更流程跑一轮官网 + iTunes；PR TIMES 图在用户环境补
 
 ## 增量更新方法

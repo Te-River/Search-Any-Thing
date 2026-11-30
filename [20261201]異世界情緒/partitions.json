@@ -1,0 +1,52 @@
+{
+ "theme": "異世界情緒（异世界情绪）",
+ "booru_api": "https://safebooru.org/index.php?page=dapi&s=post&q=index&json=1&tags={tags}",
+ "note": "queries 之间为并集；同一 post id 在全库内只落一次，先命中先占位。budget_mb 是分区字节预算（收手阈值），不是单文件上限——单文件大小不设限。预算按「大件组 / 常规组」双池对半分配。min_side 是画质门槛（长边像素下限），低于门槛的候选仍保留在 index_all.jsonl 里。path 是任务目录下的落盘目录。",
+ "partitions": [
+  {
+   "name": "异境幻境",
+   "path": "danbooru/异境幻境",
+   "desc": "异世界语汇：传送门、法阵、转生、史莱姆、异世界转移等「另一个世界」的视觉母题。",
+   "queries": ["portal", "another_world", "reincarnation", "magic_circle ruins", "slime", "isekai"],
+   "fetch_cap": 3000,
+   "budget_mb": 55,
+   "min_side": 1200
+  },
+  {
+   "name": "校园走廊",
+   "path": "danbooru/校园走廊",
+   "desc": "「异世界情緒」最典型的取景：教室、走廊、空教室的 liminal 感。",
+   "queries": ["liminal_space", "liminal_space school_uniform", "dusk classroom", "classroom", "corridor"],
+   "fetch_cap": 3000,
+   "budget_mb": 70,
+   "min_side": 1200
+  },
+  {
+   "name": "乡野车站",
+   "path": "danbooru/乡野车站",
+   "desc": "异世界旅途感：无人车站、田野、废寺、鸟居、列车。",
+   "queries": ["rural train", "train sunset", "torii sunset", "shrine night", "ruins fog", "station", "rural"],
+   "fetch_cap": 3000,
+   "budget_mb": 80,
+   "min_side": 1200
+  },
+  {
+   "name": "黄昏暮色",
+   "path": "danbooru/黄昏暮色",
+   "desc": "「ヰ世界情緒」的底色：黄昏、逆光、黎明、雾。",
+   "queries": ["sunset window", "sunset", "sunrise", "dusk", "dawn", "light_rays"],
+   "fetch_cap": 4000,
+   "budget_mb": 55,
+   "min_side": 1200
+  },
+  {
+   "name": "褪色怀旧",
+   "path": "danbooru/褪色怀旧",
+   "desc": "怀旧质感：做旧色、褪色、胶片颗粒、复古年代感。",
+   "queries": ["sepia", "muted_colors", "film_grain", "retro", "1990s", "pastel", "vhs", "grain", "nostalgic"],
+   "fetch_cap": 4000,
+   "budget_mb": 50,
+   "min_side": 1200
+  }
+ ]
+}

@@ -54,6 +54,7 @@ official-site/   官方网站（含官网 CMS 里的原图）
 kamitsubaki/     厂牌 / 经纪公司官网
 pony-canyon/     唱片公司官网
 covers/          音乐配信平台封面（iTunes / Apple Music 原图）
+danbooru/        Booru 系投稿图站原图（Danbooru / Konachan 等；内部可按作者再嵌套）
 pixiv/           Pixiv 投稿（内部可按作者再嵌套）
 twitter/         X(Twitter) 发图（内部可按账号再嵌套）
 youtube/         频道头像 / 横幅 / MV 缩略图原图
@@ -93,6 +94,8 @@ pixiv/
 - 序号在**来源目录内**从 `001` 起连续；补零是硬性要求（不补零时字符串排序得到 `1 → 10 → 2`）
 - 语义词用最短能辨认内容的 ASCII / 原文写法：`001_KV.jpg`、`003_jacket_幻視録.jpg`、`004_MV-still_001.jpg`
 - **封面类例外**：`covers/` 下按 `YYYY-MM-DD_标题.jpg` 命名（发行日期天然可排序，标题即内容）
+- **批量图源例外**（`danbooru/` 等一 post 一文件、上千张的来源）：3 位序号既无意义又不够用，改用
+  `<6位补零post号>_<宽>x<高>.<扩展名>`（如 `5977529_6458x9006.jpg`）—— post 号是原站唯一标识，补零后天然可排序、可直接回查原图；像素写进文件名，不打开文件就能判断画质。此例外需在该任务目录的 `Agent.md` 里写明
 - 扩展名 = 实际文件格式，全小写；**不改格式、不重编码**，抓到 PNG 就存 PNG
 - 同一来源站修订了已归档的图（官方换图）：旧文件改名 `<原名>.old-YYYYMMDD.<扩展名>` 留存，再写入新文件，**不静默覆盖**
 
@@ -300,6 +303,46 @@ https://itunes.apple.com/search?term=<URL编码的艺人名>&country=JP&entity=a
 
 对候选域名逐个 `curl -o /dev/null -w "%{http_code}"`（TLS 错误 = 被出口屏蔽），把结果记进 `Agent.md` 的来源表。被屏蔽的渠道：**登记 URL 与取法，留给用户环境执行**，不静默跳过。
 
+### 4.11 Booru 系投稿图站（Danbooru 及其镜像）
+
+投稿图站的原图最完整、尺寸最夸张，是「角色 / 画师 / 企划」这类对象的重要补充线。**2026-12-01 实测**：
+
+| 站点 | 接口 | 可达性 | 说明 |
+|---|---|---|---|
+| `safebooru.org`（Danbooru 镜像） | `index.php?page=dapi&s=post&q=index&json=1&tags={tags}` | ✅ 沙箱可达 | **Danbooru 官方站对本机 IP 超时，镜像可用且原图同源**（同一 md5 文件） |
+| `danbooru.donmai.us` / `api.danbooru.donmai.us` | — | ❌ 超时 | 官方站被出口屏蔽 |
+| `gelbooru.com` / `konachan.net` / `yande.re` | — | ❌ 超时 / 403 | — |
+| `booru.allthefallen.moe` | — | ⚠️ JS 验证挑战页 | 非 API，不可直接用 |
+
+**元数据字段（Gelbooru 风格 dapi）**：
+
+| 字段 | 含义 |
+|---|---|
+| `file_url` | **原图直链** —— 只用它；`sample_url` / `preview_url` 是缩略图 |
+| `width` / `height` | 像素，写进文件名 + 校验基准 |
+| `tags` | 空格分隔的标签串（AND 语义） |
+| `source` | **原始发布地**（x.com / i.pximg.net / weibo / lofter …）—— 溯源与反推画师的唯一依据 |
+
+**两个必须知道的坑（实测）**：
+
+1. **`page` 参数不可用**：带 `page=1` 及以上会被 **302 跳回首页**，响应体为空。翻页只能靠 **id 区间切片**：`tags=isekaijoucho id:<6000000` / `id:>6000000`。单页上限 1000 条。
+2. **判断「是否还有更多」要看原始返回条数，不能看去重后的条数** —— 否则会整段漏掉 id 区间（实测 `kamitsubaki_studio` 因此只取到 1517/5636 条，修掉后 4000+ 条）。
+
+**取图策略（分辨率优先 + 双池配额）**：
+
+| 规则 | 说明 |
+|---|---|
+| 只用 `file_url` | 原图直链，实测见过 93MB / 13333×7500 的 PNG |
+| 单文件大小不设上限 | 原图多大就下多大，不压缩、不降采样 |
+| 候选按像素面积降序 | 先下最大的 |
+| 双池配额 | 按面积中位数分「大件组 / 常规组」，各占一半字节预算。**只按分辨率降序会被少数巨图吃光预算**（实测某分区 133 张候选里前 22 张巨图吃掉 183MB，最后只进库 22 张） |
+| 画质门槛 | 长边 < 1200px 的候选不入库，但仍保留在全量索引里，可按需补抓 |
+| 逐张校验 | 非 0 字节 + 可解码 + 实际像素 == 元数据像素，三项全过才算成功 |
+
+**画师归属**：本镜像的 `artist:` 标签大面积缺失，只能从 `source` 反推（X/Twitter 句柄、LOFTER 子域、B 站/微博 UID、Tumblr 域名）；反推不出的归「未署名」，**不许编造**。原始发布链接保留在 `sources.csv` 的 note 列。
+
+配套脚本见 `[20261201]異世界情緒/scripts/`：`booru_search.py`（检索）、`harvest.py`（批量元数据）、`fetch_originals.py`（下载）、`build_catalog.py`（出索引）。
+
 ---
 
 ## 5. 质量要求与校验
@@ -448,22 +491,40 @@ Search-Any-Thing/
 ├─ README.md
 ├─ 示例/[xxxxxxxx]アーティスト名/      ← 模板范例（无真实素材）
 │  └─ Agent.md
-└─ [20261130]ヰ世界情緒/               ← 真实任务目录
-   ├─ Agent.md                        ← 该对象的档案
-   ├─ sources.csv                     ← 每张图一行的主索引
-   ├─ official-site/                  ← 官网原图（KV/立绘/碟图/横幅）
-   │  ├─ 001_KV.jpg
-   │  ├─ 002_profile.png
-   │  └─ ...
-   ├─ kamitsubaki/                    ← 厂牌官网（含 10000px 主 KV）
-   ├─ pony-canyon/                    ← 唱片公司（KV/MV 静止画/包装展开图）
-   ├─ covers/                         ← iTunes 配信封面原图（≤3000px）
-   │  └─ 2021-12-08_創生.jpg
-   ├─ findme-store/                   ← 官方商店商品图
-   └─ scripts/
-      ├─ fetch_itunes_covers.py       ← 艺人名 → 全部配信封面原图
-      ├─ fetch_pixiv_originals.py     ← illust id → pixiv 原图（需能访问 pixiv）
-      └─ verify_images.py             ← 全量解码校验 + 尺寸清单
+├─ [20261130]ヰ世界情緒/               ← 任务①：虚拟暗黑歌手
+│  ├─ Agent.md                        ← 该对象的档案
+│  ├─ sources.csv                     ← 每张图一行的主索引
+│  ├─ index_all.jsonl                 ← 全量候选索引（含未下载，可续抓）
+│  ├─ official-site/                  ← 官网原图（KV/立绘/碟图/横幅）
+│  │  ├─ 001_KV.jpg
+│  │  ├─ 002_profile.png
+│  │  └─ ...
+│  ├─ kamitsubaki/                    ← 厂牌官网（含 10000px 主 KV）
+│  ├─ pony-canyon/                    ← 唱片公司（KV/MV 静止画/包装展开图）
+│  ├─ covers/                         ← iTunes 配信封面原图（≤3000px）
+│  │  └─ 2021-12-08_創生.jpg
+│  ├─ danbooru/                       ← Booru 系投稿原图（按画师再嵌套）
+│  │  ├─ nishino_WALluka/
+│  │  │  └─ 5977529_6458x9006.jpg
+│  │  └─ 未署名/
+│  ├─ findme-store/                   ← 官方商店商品图
+│  └─ scripts/
+├─ [20261201]異世界情緒/               ← 任务②：这套美学本身
+│  ├─ Agent.md
+│  ├─ sources.csv
+│  ├─ index_all.jsonl
+│  ├─ partitions.json                 ← 分区定义：检索式 / 字节预算 / 落盘目录
+│  ├─ danbooru/
+│  │  ├─ 异境幻境/
+│  │  ├─ 校园走廊/
+│  │  ├─ 乡野车站/
+│  │  ├─ 黄昏暮色/
+│  │  └─ 褪色怀旧/
+│  └─ scripts/
+└─ [20261201]KAMITSUBAKI STUDIO/      ← 任务③：厂牌层面的画风比对
+   ├─ Agent.md
+   ├─ sources.csv
+   └─ danbooru/
 ```
 
 新增一个对象 = 在项目根目录新建一个 `[8位日期]对象名` 目录，与已有目录平级，互不影响。

@@ -1,0 +1,16 @@
+{
+ "theme": "KAMITSUBAKI STUDIO（厂牌 / 企划）",
+ "booru_api": "https://safebooru.org/index.php?page=dapi&s=post&q=index&json=1&tags={tags}",
+ "note": "queries 之间为并集；同一 post id 在全库内只落一次，先命中先占位。budget_mb 是分区字节预算（收手阈值），不是单文件上限——单文件大小不设限。预算按「大件组 / 常规组」双池对半分配。min_side 是画质门槛（长边像素下限），低于门槛的候选仍保留在 index_all.jsonl 里。path 是任务目录下的落盘目录。",
+ "partitions": [
+  {
+   "name": "事务所关联",
+   "path": "danbooru",
+   "desc": "厂牌全体歌手的投稿图，用于与「ヰ世界情緒」专属视觉做同门画风横向比对。",
+   "queries": ["kamitsubaki_studio"],
+   "fetch_cap": 6000,
+   "budget_mb": 95,
+   "min_side": 1200
+  }
+ ]
+}
