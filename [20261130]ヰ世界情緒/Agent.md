@@ -30,9 +30,12 @@
 |---|---|---|---|---|
 | 官方网站 | isekaijoucho.kamitsubaki.jp | ✅（需浏览器 UA） | `/s3/skiyaki/uploads/` 直取 | 已入库 22 张 |
 | KAMITSUBAKI | kamitsubaki.jp | ✅ | WP 无后缀原图 | 已入库 8 张（含 10000×5625 主 KV） |
-| Pony Canyon News | news.ponycanyon.co.jp | ✅ | WP 无后缀原图 | 已入库 11 张 |
+| Pony Canyon News | news.ponycanyon.co.jp | ✅ | WP 无后缀原图 | 已入库 15 张 |
 | iTunes / Apple Music | itunes.apple.com/search | ✅ | artworkUrl100→3000x3000bb.jpg | 已入库 51 张 |
-| FINDME STORE | findmestore.thinkr.jp | ⚠️ 限流严重 | products/<handle>.json | 仅入库 2 张，其余 429 |
+| FINDME STORE | findmestore.thinkr.jp | ⚠️ 限流严重 | products/<handle>.json | 仅入库 2 张，其余 429（冷却 40 分钟后重试仍 429） |
+| PANORA | panora.tokyo | ✅ | asset.panora.tokyo WP 原图 | 已入库 10 张（Anima III 现场） |
+| USEN encore | e.usen.com | ✅（不稳，需重试） | /image/<hash>.jpg 直取 | 已入库 18 张（幻視録访谈配图，已去重 4 张碟图重复） |
+| PR TIMES | prtimes.jp（图在 prcdn.freetls.fastly.net） | ⚠️ 文章页可达，图 CDN TLS 阻断 | release_image 原图去查询参数 | 待补（已知文章：project canvas 发布稿含 8 图） |
 | kamitsubaki-wiki.net | ✅ | WP 规则 | 未入库（仅 1 张配图，与官方重复） |
 | Pixiv | pixiv.net / i.pximg.net | ❌ TLS 阻断 | 见 AGENTS §4.5 | 待补 |
 | X / Twitter | x.com / pbs.twimg.com | ❌ TLS 阻断 | 见 AGENTS §4.6 | 待补 |
@@ -41,14 +44,16 @@
 | Bing 图搜 | bing.com/images/async | ✅ | 仅用于发现 | 实测搜「ヰ世界情緒」返回同名词垃圾结果，弃用该词路 |
 | bobopic.com | ✅ | 仅 /small/ 预览 | 不达原图标准，不作图源 |
 
-## 已归档内容（94 张，约 116 MB）
+## 已归档内容（126 张，约 130 MB）
 
 | 目录 | 数量 | 内容 |
 |---|---|---|
 | official-site/ | 22 | 主 KV(1664×1598)、profile 立绘(958×2048)、MV 视觉、Anisama2027 海报(1500×2000)、12 张单曲/专辑/BD 碟图(最大 3859×2385)、4 张官网横幅(原寸 960×320) |
 | kamitsubaki/ | 8 | **主 KV 原图 10000×5625 / 18.4MB**、幻視録/色彩β/VirtualTies(3001×3001)/FARAWAY/永久に枯れぬ花/深海のフレイム 碟图、創生β 手册封面 |
-| pony-canyon/ | 11 | 2DAYS 演唱会 KV×3(1920×1080)、「まぼろしの行方」MV 静止画×6(1920×1080)、「幻視録」通常盘/限定盘包装展开图×2(2000×2000) |
+| pony-canyon/ | 15 | 2DAYS 演唱会 KV×3(1920×1080)、MV 静止画×6(1920×1080)、幻視録包装展开图×2(2000×2000)、**新艺人照(2200×1238)**、新闻广告视觉(2000×1125)、**幻視録通常盘/限定盘封面×2(1500×1500)** |
 | covers/ | 51 | 2020–2026 全部配信发行封面原图（≤3000×3000），含 創生 / 色彩 / V.W.P 合作曲 / 幻視録先行单曲 |
+| panora/ | 10 | 3rd ONE-MAN「Anima III」live report 静止画(1920px) |
+| usen/ | 18 | USEN encore「幻視録」访谈配图（艺人照/视觉，850–1200px 站方原图） |
 | findme-store/ | 2 | Anima BD、Virtual Ties 压克力立牌商品图 |
 
 亮点：`kamitsubaki/001_artist-KV.jpg`（10000×5625，全网最高清官方主视觉）。
@@ -62,8 +67,9 @@
 | 3 | X 发图原图 | 沙箱屏蔽 x.com | @isekaijoucho / @isekai_info | 用户环境取 `pbs.twimg.com/media/<id>?name=orig` |
 | 4 | YouTube 频道头像/横幅/MV 封面 | 沙箱屏蔽 youtube 全系 | 频道 ID 见「官方渠道」 | 用户环境按 AGENTS §4.7 |
 | 5 | Natalie 新闻图 | AWS WAF | 已知文章：natalie.mu/music/news/566932（「描き続けた君へ」MV 报道，含 7 图） | 用户浏览器打开，图在 cdn.natalie.mu |
-| 6 | FINDME 其余商品图 | 429 限流 | handle 列表：ise-300-0206/0210/0234/0252/0258/0272/0280/0285、ktr-000-0024/0093/0127/0128/0217、ktr-100-0246/0247 | 低频率（≥10s 间隔）重试 `products/<handle>.json` |
+| 6 | FINDME 其余商品图 | 429 限流（冷却 40 分钟后仍封） | handle 列表：ise-300-0206/0210/0234/0252/0258/0272/0280/0285、ktr-000-0024/0093/0127/0128/0217、ktr-100-0246/0247 | 用户环境低频率（≥10s 间隔）重试 `products/<handle>.json` |
 | 7 | 「創生」α/β、「色彩」α 实体盘封面高清 | 配信只有单版本 | 实体盘封面：α=れおえん 绘 | 官网碟图已入库部分；更大尺寸可查 FINDME 商品页（ktr-000-0024 等） |
+| 8 | PR TIMES 新闻稿配图 | prcdn.freetls.fastly.net TLS 阻断（文章页本身可达） | 已知文章：prtimes.jp/main/html/rd/p/000000093.000106737.html（project canvas 发布稿，8 张 1920×1080/1500px） | 用户环境直接打开文章页下载；或搜「ヰ世界情緒」找更多发布稿 |
 
 ## 保留的脚本
 
@@ -74,11 +80,11 @@
 | scripts/verify_images.py | 全量解码校验 + 尺寸清单 | `python3 verify_images.py <任务目录>` | Python3 标准库 |
 
 ## 上次更新
-- 运行结束日期：20261130
-- 本次动作：全量首次归档
-- 新增：94 张 / 116MB
-- 结果：全部通过解码与尺寸校验；6 个渠道因环境屏蔽 / 限流 / 登录墙列入待补
-- 下次建议：先清待补项 1–4（用户环境），再按追更流程跑一轮官网 + iTunes
+- 运行结束日期：20261201
+- 本次动作：增量第二轮（媒体线扩源）
+- 新增：32 张（pony-canyon +4：幻視録双版本封面 1500px / 新艺人照 2200px / 新闻广告；panora +10：Anima III 现场；usen +18：访谈配图，感知哈希去重剔除 4 张重复碟图）
+- 结果：全部通过解码与尺寸校验；累计 126 张 / 约 130MB
+- 下次建议：先清待补项 1–4（用户环境），再按追更流程跑一轮官网 + iTunes；PR TIMES 图在用户环境补
 
 ## 增量更新方法
 - 判新方式：

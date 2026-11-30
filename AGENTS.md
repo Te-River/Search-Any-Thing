@@ -288,7 +288,10 @@ https://itunes.apple.com/search?term=<URL编码的艺人名>&country=JP&entity=a
 
 | 站 | 实测结论 |
 |---|---|
-| news.ponycanyon.co.jp | ✅ 可达，WP 后缀规则见 4.2；新闻稿里常有 1920×1080 的 KV 与 MV 静止画、2000×2000 包装展开图 |
+| news.ponycanyon.co.jp | ✅ 可达，WP 后缀规则见 4.2；新闻稿里常有 1920×1080 的 KV 与 MV 静止画、2000×2000 包装展开图；**封面公开稿里常有比厂牌官网更大尺寸的碟图**（实测：幻視録封面 1500px vs 厂牌站 800px） |
+| panora.tokyo | ✅ 可达，图在 `asset.panora.tokyo/wp-content/uploads/`（WP 原图）；live report 类文章有整套 1920px 现场静止画 |
+| e.usen.com（USEN encore） | ✅ 可达但不稳（超时/截断常见，需重试）；访谈配图在 `/image/<hash>.jpg`，直取即原图；注意与已入库碟图做感知哈希去重 |
+| prtimes.jp | ⚠️ 文章页可达，但图片 CDN `prcdn.freetls.fastly.net` 可能被出口 TLS 阻断；用户环境通常可下。发布稿配图多为 1920×1080 / 1500px 原档 |
 | natalie.mu | ❌ AWS WAF 验证码，脚本不可达；用户环境浏览器可开，图在 `cdn.natalie.mu/media/...` |
 | kamitsubaki-wiki.net | ✅ 可达，WP 规则；配图带 `-1024x576 / -scaled` 等后缀，取最大版 |
 | bobopic.com 等镜像站 | 只有 `/small/` 预览图，**不达原图标准，不作图源**；仅用于发现 pixiv illust id |
@@ -324,7 +327,7 @@ https://itunes.apple.com/search?term=<URL编码的艺人名>&country=JP&entity=a
 对每个新文件：
 1. 读 magic（PNG \x89PNG / JPEG \xff\xd8\xff / WEBP RIFF....WEBP）
 2. 解析宽高，与来源页标注 / 预期比对
-3. 与已入库文件做 md5 去重（同图不同来源时保留来源更权威的那份，另一份记入 sources.csv 备注）
+3. 与已入库文件做 md5 去重（字节级）；**不同来源的同内容图**（如媒体稿内嵌的碟图）再做感知哈希（aHash，差 <12 位判同图），保留更权威 / 更大尺寸的那份
 ```
 
 配套脚本：`scripts/verify_images.py`（遍历任务目录，输出尺寸清单 + 坏文件列表）。
